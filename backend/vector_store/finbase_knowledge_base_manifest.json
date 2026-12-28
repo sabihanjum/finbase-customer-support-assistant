@@ -1,0 +1,86 @@
+{
+  "config": {
+    "embedding_model": "Qdrant/all-MiniLM-L6-v2-onnx",
+    "chunk_size": 700,
+    "chunk_overlap": 100,
+    "dedup": true,
+    "files": {
+      "sample_1.pdf": "24211b095e120204de192fcf4d052944af28ea683a26980dcd1bfdeab6b6d614",
+      "sample_2.pdf": "5c7b04d0a40a8a008b21ae73e0e5377b68385a8720ebd24916cd7424c2529c05",
+      "sample_3.pdf": "2667daba441d92add0a299e3b99df56264875933db0ae615378211ab93af9e2b",
+      "sample_4.pdf": "4ad45e092ff07035499b8ef8a3e83a39f659e61e1a469c6920a9587a128a08cb",
+      "sample_5.pdf": "aad9ebca565916cef8ca21134ac08dd17ddf868acae9fdb10d033e30515f167d",
+      "sample_6.pdf": "37b060e471de72c6e4df3b886948b69fa2e2175ef25d7a9136553100d901ab75"
+    }
+  },
+  "chunks_indexed": 251,
+  "documents": 6,
+  "preprocessing_stats": [
+    {
+      "source": "sample_1.pdf",
+      "raw_sections": 22,
+      "kept_sections": 9,
+      "collapsed_sections": 13,
+      "raw_faqs": 100,
+      "kept_faqs": 21,
+      "collapsed_faqs": 79,
+      "rupee_symbols_preserved": 25,
+      "tables_extracted": 16
+    },
+    {
+      "source": "sample_2.pdf",
+      "raw_sections": 22,
+      "kept_sections": 8,
+      "collapsed_sections": 14,
+      "raw_faqs": 100,
+      "kept_faqs": 10,
+      "collapsed_faqs": 90,
+      "rupee_symbols_preserved": 13,
+      "tables_extracted": 19
+    },
+    {
+      "source": "sample_3.pdf",
+      "raw_sections": 27,
+      "kept_sections": 13,
+      "collapsed_sections": 14,
+      "raw_faqs": 100,
+      "kept_faqs": 10,
+      "collapsed_faqs": 90,
+      "rupee_symbols_preserved": 53,
+      "tables_extracted": 19
+    },
+    {
+      "source": "sample_4.pdf",
+      "raw_sections": 22,
+      "kept_sections": 8,
+      "collapsed_sections": 14,
+      "raw_faqs": 100,
+      "kept_faqs": 30,
+      "collapsed_faqs": 70,
+      "rupee_symbols_preserved": 71,
+      "tables_extracted": 20
+    },
+    {
+      "source": "sample_5.pdf",
+      "raw_sections": 29,
+      "kept_sections": 16,
+      "collapsed_sections": 13,
+      "raw_faqs": 100,
+      "kept_faqs": 60,
+      "collapsed_faqs": 40,
+      "rupee_symbols_preserved": 55,
+      "tables_extracted": 16
+    },
+    {
+      "source": "sample_6.pdf",
+      "raw_sections": 21,
+      "kept_sections": 9,
+      "collapsed_sections": 12,
+      "raw_faqs": 100,
+      "kept_faqs": 31,
+      "collapsed_faqs": 69,
+      "rupee_symbols_preserved": 16,
+      "tables_extracted": 15
+    }
+  ]
+}

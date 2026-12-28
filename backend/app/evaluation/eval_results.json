@@ -1,0 +1,532 @@
+{
+  "chunks_indexed": 251,
+  "mode_ablation": [
+    {
+      "mode": "bm25",
+      "top_k": 4,
+      "hit_at_k": 1.0,
+      "source_precision_at_k": 0.8942,
+      "mrr": 1.0,
+      "context_fact_recall": 1.0,
+      "abstention_rate": 1.0
+    },
+    {
+      "mode": "dense",
+      "top_k": 4,
+      "hit_at_k": 1.0,
+      "source_precision_at_k": 0.8558,
+      "mrr": 0.9808,
+      "context_fact_recall": 1.0,
+      "abstention_rate": 1.0
+    },
+    {
+      "mode": "hybrid",
+      "top_k": 4,
+      "hit_at_k": 1.0,
+      "source_precision_at_k": 0.9038,
+      "mrr": 1.0,
+      "context_fact_recall": 1.0,
+      "abstention_rate": 1.0
+    }
+  ],
+  "topk_ablation": [
+    {
+      "mode": "hybrid",
+      "top_k": 2,
+      "hit_at_k": 1.0,
+      "source_precision_at_k": 0.9615,
+      "mrr": 1.0,
+      "context_fact_recall": 0.9615,
+      "abstention_rate": 1.0
+    },
+    {
+      "mode": "hybrid",
+      "top_k": 3,
+      "hit_at_k": 1.0,
+      "source_precision_at_k": 0.9103,
+      "mrr": 1.0,
+      "context_fact_recall": 0.9808,
+      "abstention_rate": 1.0
+    },
+    {
+      "mode": "hybrid",
+      "top_k": 4,
+      "hit_at_k": 1.0,
+      "source_precision_at_k": 0.9038,
+      "mrr": 1.0,
+      "context_fact_recall": 1.0,
+      "abstention_rate": 1.0
+    },
+    {
+      "mode": "hybrid",
+      "top_k": 5,
+      "hit_at_k": 1.0,
+      "source_precision_at_k": 0.8615,
+      "mrr": 1.0,
+      "context_fact_recall": 1.0,
+      "abstention_rate": 1.0
+    }
+  ],
+  "end_to_end": {
+    "provider": "extractive_fallback",
+    "model": "extractive-local",
+    "total_questions": 30,
+    "answerable_questions": 26,
+    "unanswerable_questions": 4,
+    "answer_pass_rate": 1.0,
+    "avg_answer_fact_recall": 1.0,
+    "citation_accuracy": 1.0,
+    "false_abstention_count": 0,
+    "unanswerable_abstention_rate": 1.0,
+    "details": [
+      {
+        "id": "Q01",
+        "type": "direct_factual",
+        "question": "What is the minimum and maximum deposit amount for a FinBase Fixed Deposit?",
+        "expected_source": "sample_1.pdf",
+        "cited_sources": [
+          "sample_1.pdf"
+        ],
+        "citation_match": true,
+        "answer_fact_recall": 1.0,
+        "max_dense": 0.6968,
+        "max_hybrid": 0.9270533333333334,
+        "abstained": false,
+        "status": "PASS"
+      },
+      {
+        "id": "Q02",
+        "type": "comparison",
+        "question": "What is the difference between regular and senior citizen FD interest rates for a 1 year to less than 2 years tenure?",
+        "expected_source": "sample_1.pdf",
+        "cited_sources": [
+          "sample_1.pdf",
+          "sample_5.pdf"
+        ],
+        "citation_match": true,
+        "answer_fact_recall": 1.0,
+        "max_dense": 0.5212,
+        "max_hybrid": 0.86348,
+        "abstained": false,
+        "status": "PASS"
+      },
+      {
+        "id": "Q03",
+        "type": "conditional",
+        "question": "What happens if I break my Fixed Deposit prematurely within 7 days of booking?",
+        "expected_source": "sample_1.pdf",
+        "cited_sources": [
+          "sample_1.pdf"
+        ],
+        "citation_match": true,
+        "answer_fact_recall": 1.0,
+        "max_dense": 0.6218,
+        "max_hybrid": 0.9037200000000001,
+        "abstained": false,
+        "status": "PASS"
+      },
+      {
+        "id": "Q04",
+        "type": "multi_condition",
+        "question": "When is TDS deducted on FD interest and how does the rate change without PAN?",
+        "expected_source": "sample_1.pdf",
+        "cited_sources": [
+          "sample_1.pdf",
+          "sample_4.pdf"
+        ],
+        "citation_match": true,
+        "answer_fact_recall": 1.0,
+        "max_dense": 0.588,
+        "max_hybrid": 0.8902,
+        "abstained": false,
+        "status": "PASS"
+      },
+      {
+        "id": "Q05",
+        "type": "numerical",
+        "question": "What is the minimum amount to start a Mutual Fund SIP and buy 24K digital gold on FinBase?",
+        "expected_source": "sample_1.pdf",
+        "cited_sources": [
+          "sample_1.pdf"
+        ],
+        "citation_match": true,
+        "answer_fact_recall": 1.0,
+        "max_dense": 0.6788,
+        "max_hybrid": 0.9081329032258064,
+        "abstained": false,
+        "status": "PASS"
+      },
+      {
+        "id": "Q06",
+        "type": "exclusion_policy",
+        "question": "Does FinBase offer cryptocurrency trading like Bitcoin or Ethereum?",
+        "expected_source": "sample_1.pdf",
+        "cited_sources": [
+          "sample_1.pdf"
+        ],
+        "citation_match": true,
+        "answer_fact_recall": 1.0,
+        "max_dense": 0.6863,
+        "max_hybrid": 0.9111329032258064,
+        "abstained": false,
+        "status": "PASS"
+      },
+      {
+        "id": "Q07",
+        "type": "direct_factual",
+        "question": "What is the standard daily UPI transfer limit and maximum number of transactions?",
+        "expected_source": "sample_2.pdf",
+        "cited_sources": [
+          "sample_2.pdf",
+          "sample_4.pdf"
+        ],
+        "citation_match": true,
+        "answer_fact_recall": 1.0,
+        "max_dense": 0.6825,
+        "max_hybrid": 0.86875875,
+        "abstained": false,
+        "status": "PASS"
+      },
+      {
+        "id": "Q08",
+        "type": "conditional",
+        "question": "What is the UPI payment limit during the first 24 hours after resetting my PIN?",
+        "expected_source": "sample_2.pdf",
+        "cited_sources": [
+          "sample_2.pdf"
+        ],
+        "citation_match": true,
+        "answer_fact_recall": 1.0,
+        "max_dense": 0.7318,
+        "max_hybrid": 0.93272,
+        "abstained": false,
+        "status": "PASS"
+      },
+      {
+        "id": "Q09",
+        "type": "paraphrased",
+        "question": "My UPI payment failed but money got deducted. How long until I get my refund and what compensation applies if delayed?",
+        "expected_source": "sample_2.pdf",
+        "cited_sources": [
+          "sample_2.pdf"
+        ],
+        "citation_match": true,
+        "answer_fact_recall": 1.0,
+        "max_dense": 0.7047,
+        "max_hybrid": 0.9184929032258065,
+        "abstained": false,
+        "status": "PASS"
+      },
+      {
+        "id": "Q10",
+        "type": "numerical",
+        "question": "How long does provisional credit take for an eligible merchant dispute?",
+        "expected_source": "sample_2.pdf",
+        "cited_sources": [
+          "sample_2.pdf"
+        ],
+        "citation_match": true,
+        "answer_fact_recall": 1.0,
+        "max_dense": 0.7072,
+        "max_hybrid": 0.9194929032258065,
+        "abstained": false,
+        "status": "PASS"
+      },
+      {
+        "id": "Q11",
+        "type": "direct_factual",
+        "question": "What are the joining fee, annual fee, and cashback rate on the FinBase Neo Credit Card?",
+        "expected_source": "sample_3.pdf",
+        "cited_sources": [
+          "sample_3.pdf"
+        ],
+        "citation_match": true,
+        "answer_fact_recall": 1.0,
+        "max_dense": 0.789,
+        "max_hybrid": 0.9535896774193549,
+        "abstained": false,
+        "status": "PASS"
+      },
+      {
+        "id": "Q12",
+        "type": "numerical",
+        "question": "What is the annual fee for the FinBase Luxe Credit Card and the spend required to waive it?",
+        "expected_source": "sample_3.pdf",
+        "cited_sources": [
+          "sample_3.pdf"
+        ],
+        "citation_match": true,
+        "answer_fact_recall": 1.0,
+        "max_dense": 0.8082,
+        "max_hybrid": 0.9566133333333333,
+        "abstained": false,
+        "status": "PASS"
+      },
+      {
+        "id": "Q13",
+        "type": "comparison",
+        "question": "What is the foreign currency markup fee on the FinBase Metal Credit Card compared to Luxe and Neo?",
+        "expected_source": "sample_3.pdf",
+        "cited_sources": [
+          "sample_3.pdf"
+        ],
+        "citation_match": true,
+        "answer_fact_recall": 1.0,
+        "max_dense": 0.8192,
+        "max_hybrid": 0.9642929032258065,
+        "abstained": false,
+        "status": "PASS"
+      },
+      {
+        "id": "Q14",
+        "type": "direct_factual",
+        "question": "Is the FinBase Digital Savings Account a zero balance account?",
+        "expected_source": "sample_4.pdf",
+        "cited_sources": [
+          "sample_4.pdf"
+        ],
+        "citation_match": true,
+        "answer_fact_recall": 1.0,
+        "max_dense": 0.8257,
+        "max_hybrid": 0.98528,
+        "abstained": false,
+        "status": "PASS"
+      },
+      {
+        "id": "Q15",
+        "type": "numerical",
+        "question": "What are the tiered savings account interest rate slabs offered by FinBase?",
+        "expected_source": "sample_4.pdf",
+        "cited_sources": [
+          "sample_4.pdf",
+          "sample_1.pdf"
+        ],
+        "citation_match": true,
+        "answer_fact_recall": 1.0,
+        "max_dense": 0.6996,
+        "max_hybrid": 0.93484,
+        "abstained": false,
+        "status": "PASS"
+      },
+      {
+        "id": "Q16",
+        "type": "numerical",
+        "question": "How many free ATM cash withdrawals are allowed per month and what is the fee after exceeding the limit?",
+        "expected_source": "sample_4.pdf",
+        "cited_sources": [
+          "sample_4.pdf",
+          "sample_3.pdf"
+        ],
+        "citation_match": true,
+        "answer_fact_recall": 1.0,
+        "max_dense": 0.6281,
+        "max_hybrid": 0.86624,
+        "abstained": false,
+        "status": "PASS"
+      },
+      {
+        "id": "Q17",
+        "type": "numerical",
+        "question": "What is the daily IMPS transfer limit on a FinBase savings account?",
+        "expected_source": "sample_4.pdf",
+        "cited_sources": [
+          "sample_4.pdf"
+        ],
+        "citation_match": true,
+        "answer_fact_recall": 1.0,
+        "max_dense": 0.6902,
+        "max_hybrid": 0.93108,
+        "abstained": false,
+        "status": "PASS"
+      },
+      {
+        "id": "Q18",
+        "type": "conditional",
+        "question": "What is the foreclosure charge if I close my personal loan within 18 months?",
+        "expected_source": "sample_5.pdf",
+        "cited_sources": [
+          "sample_5.pdf"
+        ],
+        "citation_match": true,
+        "answer_fact_recall": 1.0,
+        "max_dense": 0.7695,
+        "max_hybrid": 0.9411333333333334,
+        "abstained": false,
+        "status": "PASS"
+      },
+      {
+        "id": "Q19",
+        "type": "conditional",
+        "question": "What is the foreclosure charge after completing 24 months on a personal loan, and can I close it in the first 6 months?",
+        "expected_source": "sample_5.pdf",
+        "cited_sources": [
+          "sample_5.pdf"
+        ],
+        "citation_match": true,
+        "answer_fact_recall": 1.0,
+        "max_dense": 0.7379,
+        "max_hybrid": 0.9163540298507464,
+        "abstained": false,
+        "status": "PASS"
+      },
+      {
+        "id": "Q20",
+        "type": "numerical",
+        "question": "What is the standard personal loan processing fee and cheque bounce charge?",
+        "expected_source": "sample_5.pdf",
+        "cited_sources": [
+          "sample_5.pdf"
+        ],
+        "citation_match": true,
+        "answer_fact_recall": 1.0,
+        "max_dense": 0.6228,
+        "max_hybrid": 0.8911969230769231,
+        "abstained": false,
+        "status": "PASS"
+      },
+      {
+        "id": "Q21",
+        "type": "multi_condition",
+        "question": "What are the personal loan APR tiers based on CIBIL credit score?",
+        "expected_source": "sample_5.pdf",
+        "cited_sources": [
+          "sample_5.pdf"
+        ],
+        "citation_match": true,
+        "answer_fact_recall": 1.0,
+        "max_dense": 0.7146,
+        "max_hybrid": 0.94084,
+        "abstained": false,
+        "status": "PASS"
+      },
+      {
+        "id": "Q22",
+        "type": "direct_factual",
+        "question": "What Officially Valid Documents (OVD) are accepted for FinBase KYC?",
+        "expected_source": "sample_6.pdf",
+        "cited_sources": [
+          "sample_6.pdf"
+        ],
+        "citation_match": true,
+        "answer_fact_recall": 1.0,
+        "max_dense": 0.8048,
+        "max_hybrid": 0.9520762500000001,
+        "abstained": false,
+        "status": "PASS"
+      },
+      {
+        "id": "Q23",
+        "type": "multi_condition",
+        "question": "What are the operating hours and customer prerequisites for Video KYC?",
+        "expected_source": "sample_6.pdf",
+        "cited_sources": [
+          "sample_6.pdf"
+        ],
+        "citation_match": true,
+        "answer_fact_recall": 1.0,
+        "max_dense": 0.6479,
+        "max_hybrid": 0.91416,
+        "abstained": false,
+        "status": "PASS"
+      },
+      {
+        "id": "Q24",
+        "type": "comparison",
+        "question": "What are the transaction limits and validity period of a Minimum KYC account?",
+        "expected_source": "sample_6.pdf",
+        "cited_sources": [
+          "sample_6.pdf"
+        ],
+        "citation_match": true,
+        "answer_fact_recall": 1.0,
+        "max_dense": 0.7567,
+        "max_hybrid": 0.9267709090909091,
+        "abstained": false,
+        "status": "PASS"
+      },
+      {
+        "id": "Q25",
+        "type": "paraphrased",
+        "question": "When is my bank account marked dormant and what helpline should I call for fraud?",
+        "expected_source": "sample_6.pdf",
+        "cited_sources": [
+          "sample_6.pdf"
+        ],
+        "citation_match": true,
+        "answer_fact_recall": 1.0,
+        "max_dense": 0.5826,
+        "max_hybrid": 0.8434625352112676,
+        "abstained": false,
+        "status": "PASS"
+      },
+      {
+        "id": "Q26",
+        "type": "paraphrased",
+        "question": "If unauthorized fraud happens and I report it within 3 days, am I liable to pay?",
+        "expected_source": "sample_6.pdf",
+        "cited_sources": [
+          "sample_6.pdf",
+          "sample_2.pdf"
+        ],
+        "citation_match": true,
+        "answer_fact_recall": 1.0,
+        "max_dense": 0.5039,
+        "max_hybrid": 0.828636923076923,
+        "abstained": false,
+        "status": "PASS"
+      },
+      {
+        "id": "U01",
+        "type": "unanswerable",
+        "question": "Does FinBase offer a home loan with a 30-year tenure?",
+        "expected_source": "ABSTAIN",
+        "cited_sources": [],
+        "citation_match": null,
+        "answer_fact_recall": null,
+        "max_dense": 0.7015,
+        "max_hybrid": 0.8936,
+        "abstained": true,
+        "status": "PASS_ABSTAIN"
+      },
+      {
+        "id": "U02",
+        "type": "unanswerable",
+        "question": "What is the premium for FinBase international travel insurance?",
+        "expected_source": "ABSTAIN",
+        "cited_sources": [],
+        "citation_match": null,
+        "answer_fact_recall": null,
+        "max_dense": 0.5683,
+        "max_hybrid": 0.8423200000000001,
+        "abstained": true,
+        "status": "PASS_ABSTAIN"
+      },
+      {
+        "id": "U03",
+        "type": "unanswerable",
+        "question": "What is the current interest rate for a FinBase car loan?",
+        "expected_source": "ABSTAIN",
+        "cited_sources": [],
+        "citation_match": null,
+        "answer_fact_recall": null,
+        "max_dense": 0.6907,
+        "max_hybrid": 0.93128,
+        "abstained": true,
+        "status": "PASS_ABSTAIN"
+      },
+      {
+        "id": "U04",
+        "type": "unanswerable",
+        "question": "What is the annual interest rate and lock-in period for a FinBase PPF account?",
+        "expected_source": "ABSTAIN",
+        "cited_sources": [],
+        "citation_match": null,
+        "answer_fact_recall": null,
+        "max_dense": 0.5987,
+        "max_hybrid": 0.8385096774193548,
+        "abstained": true,
+        "status": "PASS_ABSTAIN"
+      }
+    ]
+  }
+}
