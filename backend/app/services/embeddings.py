@@ -90,8 +90,10 @@ class EmbeddingService:
         self._input_names = [inp.name for inp in self._session.get_inputs()]
 
         self._tokenizer = Tokenizer.from_file(str(tok_path))
-        self._tokenizer.enable_truncation(max_length=self.max_length)
-        self._tokenizer.enable_padding(pad_id=0, pad_token="[PAD]")
+        if hasattr(self._tokenizer, "enable_truncation"):
+            self._tokenizer.enable_truncation(max_length=self.max_length)
+        if hasattr(self._tokenizer, "enable_padding"):
+            self._tokenizer.enable_padding(pad_id=0, pad_token="[PAD]")
         self._mode = "onnx"
 
     def _init_sentence_transformers(self) -> None:
@@ -121,9 +123,34 @@ class EmbeddingService:
         for start in range(0, len(texts), batch_size):
             batch = texts[start : start + batch_size]
             encodings = self._tokenizer.encode_batch(batch)
-            input_ids = np.array([e.ids for e in encodings], dtype=np.int64)
-            attention_mask = np.array([e.attention_mask for e in encodings], dtype=np.int64)
-            token_type_ids = np.array([e.type_ids for e in encodings], dtype=np.int64)
+            # Manual truncate + pad fallback guarantees compatibility across all tokenizers versions
+            ids_list: List[List[int]] = []
+            mask_list: List[List[int]] = []
+            type_list: List[List[int]] = []
+            for e in encodings:
+                ids = list(e.ids)
+                mask = list(e.attention_mask)
+                tids = list(e.type_ids) if getattr(e, "type_ids", None) else [0] * len(ids)
+                if len(ids) > self.max_length:
+                    sep_id = ids[-1]
+                    ids = ids[: self.max_length - 1] + [sep_id]
+                    mask = mask[: self.max_length]
+                    tids = tids[: self.max_length]
+                ids_list.append(ids)
+                mask_list.append(mask)
+                type_list.append(tids)
+
+            max_seq = max(len(x) for x in ids_list) if ids_list else 1
+            for i in range(len(ids_list)):
+                pad_len = max_seq - len(ids_list[i])
+                if pad_len > 0:
+                    ids_list[i].extend([0] * pad_len)
+                    mask_list[i].extend([0] * pad_len)
+                    type_list[i].extend([0] * pad_len)
+
+            input_ids = np.array(ids_list, dtype=np.int64)
+            attention_mask = np.array(mask_list, dtype=np.int64)
+            token_type_ids = np.array(type_list, dtype=np.int64)
 
             feeds = {"input_ids": input_ids, "attention_mask": attention_mask}
             if "token_type_ids" in self._input_names:
